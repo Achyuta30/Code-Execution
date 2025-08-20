@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.intellij' version '1.17.2'
+}
+
+group = 'com.codeexecutiontimer'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+intellij {
+    version = '2023.1'
+    type = 'IC'
+    plugins = ['java']
+}
+
+patchPluginXml {
+    sinceBuild = '203'
+    untilBuild = '241.*'
+}
+
+tasks {
+    buildSearchableOptions {
+        enabled = false
+    }
+    
+    publishPlugin {
+        token = project.findProperty('intellijPublishToken')
+    }
+}

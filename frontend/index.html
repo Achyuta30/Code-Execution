@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Execution Timer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Code Execution Timer</h1>
+            <p>Write, run, and optimize your code with real-time performance metrics</p>
+        </header>
+
+        <div class="main-layout">
+            <div class="left-panel" id="leftPanel">
+                <div class="editor-section">
+                    <div class="controls">
+                        <select id="languageSelect" class="language-select">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                        </select>
+                        <button id="runBtn" class="run-btn">Run Code</button>
+                        <button id="clearBtn" class="clear-btn">Clear</button>
+                    </div>
+                    
+                    <div class="editor-container">
+                        <textarea id="codeEditor" placeholder="Write your code here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resizer" id="resizer"></div>
+
+            <div class="right-panel" id="rightPanel">
+                <div class="terminal-section">
+                    <div class="terminal-header">
+                        <div class="terminal-title">
+                            <span class="terminal-icon">▶</span>
+                            <span>Terminal</span>
+                        </div>
+                        <div class="execution-time" id="executionTime">Ready</div>
+                    </div>
+                    
+                    <div class="terminal-container">
+                        <div class="terminal-content" id="outputContent">
+                            <div class="placeholder">Your code output will appear here...</div>
+                        </div>
+                    </div>
+
+                    <div class="suggestions" id="suggestions" style="display: none;">
+                        <div class="suggestions-header">
+                            <span class="suggestions-icon">💡</span>
+                            <span>AI Suggestions</span>
+                        </div>
+                        <ul id="suggestionsList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

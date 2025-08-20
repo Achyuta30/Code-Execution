@@ -1,0 +1,257 @@
+# NODE.JS & NPM/YARN
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.bak
+yarn.lock.bak
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+.nyc_output
+
+# Build tools
+.grunt
+bower_components/
+.lock-wscript
+build/Release
+jspm_packages/
+
+# Caching
+.npm
+.eslintcache
+.parcel-cache
+.cache/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional files
+.node_repl_history
+*.tgz
+.yarn-integrity
+
+# Environment variables
+.env*
+!.env.example
+
+# Framework specific
+.next
+.nuxt
+dist/
+public/
+.out
+.storybook-out
+
+# JAVA & GRADLE (JetBrains Plugin)
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Maven (if used)
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE & EDITORS
+# VS Code
+.vscode/
+*.code-workspace
+
+# IntelliJ IDEA / JetBrains
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
+.project
+.classpath
+.c9/
+*.launch
+.buildpath
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+
+# Atom
+.atom/
+
+# Vim
+*.swp
+*.swo
+*~
+.vim/
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# OPERATING SYSTEMS
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+# PROJECT SPECIFIC
+# VS Code Extension
+extensions/vscode/out/
+extensions/vscode/node_modules/
+extensions/vscode/*.vsix
+extensions/vscode/.vscode-test/
+extensions/vscode/test-results/
+
+# JetBrains Plugin
+extensions/jetbrains/build/
+extensions/jetbrains/.gradle/
+extensions/jetbrains/out/
+extensions/jetbrains/.idea/
+
+# Backend specific
+backend/node_modules/
+backend/logs/
+backend/tmp/
+
+# Frontend specific
+frontend/dist/
+frontend/build/
+
+# Core engine temporary files
+core-engine/temp/
+core-engine/execution-*.txt
+core-engine/compile-*.txt
+
+# Test files
+test-results/
+test-output/
+*.test.js.map
+coverage/
+
+# Application logs and temp files
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.temp
+*.pid
+*.seed
+*.pid.lock
+
+# Code execution artifacts
+execution-results/
+temp-code-files/
+user-uploads/
+compiled-output/
+
+# Database files (if any)
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated documentation
+docs/generated/
+api-docs/
+
+# Backup files
+*.backup
+*.old
+*.orig
+
+# Package files
+*.dmg
+*.iso
+*.tar
+
+# Performance profiling
+*.prof
+*.heapsnapshot
+
+# Local development configuration
+local-config.json
+dev-settings.json

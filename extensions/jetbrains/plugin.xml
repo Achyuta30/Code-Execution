@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+    <id>com.codeexecutiontimer.plugin</id>
+    <name>Code Execution Timer</name>
+    <version>1.0.0</version>
+    <vendor>Achyuta</vendor>
+
+    <description><![CDATA[
+        Execute code with timing metrics and error suggestions directly in JetBrains IDE.
+        
+        Features:
+        - Run code in multiple languages (Python, JavaScript, Java, C++)
+        - Measure execution time
+        - Get intelligent error suggestions
+        - Seamless integration with IDE
+    ]]></description>
+
+    <change-notes><![CDATA[
+        Initial release for support Python, JavaScript, Java, and C++.
+    ]]></change-notes>
+
+    <idea-version since-build="203"/>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Code Execution Timer" secondary="false" anchor="bottom"
+                    factoryClass="com.codeexecutiontimer.toolwindow.ToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="CodeExecutionTimer.RunCode" class="com.codeexecutiontimer.actions.RunCodeAction"
+                text="Run Code with Timer" description="Execute current code with timing">
+            <add-to-group group-id="RunContextGroup" anchor="after" relative-to-action="RunClass"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift R"/>
+        </action>
+    </actions>
+</idea-plugin>

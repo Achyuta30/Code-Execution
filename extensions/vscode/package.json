@@ -1,0 +1,61 @@
+{
+  "name": "code-execution-timer",
+  "displayName": "Code Execution Timer",
+  "description": "Execute code with timing and error suggestions",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:code-execution-timer.runCode"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "code-execution-timer.runCode",
+        "title": "Run Code with Timer",
+        "icon": "$(play)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "code-execution-timer.runCode",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "code-execution-timer.runCode",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "code-execution-timer.runCode",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Execution Timer",
+      "properties": {
+        "codeExecutionTimer.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:3001",
+          "description": "URL of the code execution server"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.19.0"
+  }
+}
