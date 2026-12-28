@@ -38,7 +38,7 @@ async function execute(code) {
       displayErrors: true
     });
     
-    const executionTime = Number((process.hrtime.bigint() - startTime) / 1000000n);
+    const executionTime = Number(process.hrtime.bigint() - startTime) / 1e6;
     
     if (result !== undefined && output.trim() === '') {
       output = String(result) + '\n';
@@ -50,7 +50,7 @@ async function execute(code) {
       executionTime
     };
   } catch (error) {
-    const executionTime = Number((process.hrtime.bigint() - startTime) / 1000000n);
+    const executionTime = Number(process.hrtime.bigint() - startTime) / 1e6;
     
     return {
       error: error.message,

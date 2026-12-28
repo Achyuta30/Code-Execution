@@ -1,144 +1,37 @@
 # Code Execution Timer
 
-A lightweight, cross-platform tool for measuring code execution performance across multiple programming languages. Get precise timing metrics and intelligent error suggestions to optimize your development workflow.
+Run Python, JavaScript, Java and C++ programs and compare their output and runtime in milliseconds. The web interface pairs a CodeMirror editor with a terminal. Editor integrations are available as source for VS Code and JetBrains IDEs.
 
-## Features
+![Python Fibonacci example with output and elapsed time](docs/preview.png)
 
-- **Multi-language support**: Execute Python, JavaScript, Java, and C++ code snippets
-- **High-precision timing**: Accurate execution time measurement down to milliseconds
-- **Smart error analysis**: Intelligent suggestions when your code encounters issues
-- **Cross-platform compatibility**: Works seamlessly on Windows, macOS, and Linux
-- **Multiple interfaces**: Browser-based UI, VS Code extension, and JetBrains plugin
-- **Safe execution**: Isolated process execution with configurable timeouts
-- **Zero configuration**: Works out of the box with minimal setup
+**Run trusted code only on a trusted local machine.** The backend executes programs with access to local resources. The five-second execution timeout limits runtime but provides no security isolation. Keep the service off public networks.
 
-## Quick Start
+## Run locally
 
-### Prerequisites
+Use Node.js and npm. Install Python 3 for Python, a JDK with `javac` for Java, and `g++` for C++. JavaScript uses Node.js directly.
 
-Ensure you have the following installed:
-- Node.js 16 or higher
-- Language runtimes for your target languages:
-  - Python: `python3`
-  - Java: `java` and `javac`
-  - C++: `g++` compiler
-  - JavaScript: Built-in with Node.js
-
-### Installation
-
-Clone the repository and install dependencies:
-
-git clone https://github.com/Achyuta30/code-execution.git
-cd code-execution-timer
+```sh
+git clone https://github.com/Achyuta30/Code-Execution.git
+cd Code-Execution
 npm run install-all
-
-### Launch the Application
-
-Start the backend server:
-
 npm start
+```
 
-Open your browser and navigate to http://localhost:3001 to access the web interface.
+Open [the editor](http://localhost:3001), choose JavaScript and run `console.log(6 * 7)`. The output should be **42**. Check [server health](http://localhost:3001/health) if the editor cannot connect.
 
-## 🔌 Editor Extensions
+## Implementation
 
-### VS Code Extension
+The [Express server](backend/server.js) accepts a language and source code at `POST /run-code`. The [runner](core-engine/runner.js) selects the language implementation. Java and C++ have separate compilation steps. Treat timings as a guide for individual runs because startup costs and machine load can vary.
 
-Install the VS Code extension for seamless integration:
+## Tests
 
-cd extensions/vscode
-code --install-extension .
+After installing dependencies, run `npm test` from the repository root. Jest discovers the [unit](tests/unit), [integration](tests/integration) and [timing](tests/performance) suites. Install all four language toolchains for full coverage. Sample programs are in [test-workspace](test-workspace).
 
-**Usage**: Press `Ctrl+Shift+R` (or `Cmd+Shift+R` on macOS) to execute the current file or selected code.
+## Editor integrations
 
-### JetBrains Plugin
+Keep the backend running while using either integration.
 
-Build and install the JetBrains plugin:
+- **VS Code** — Put the `code` command on your PATH. Run `npm run dev:vscode` from the root to open an extension development window. Open a sample program and select **Run Code with Timer** in the command palette.
+- **JetBrains** — Use a local Gradle 8 installation and JDK 17. Run `npm run build-jetbrains` from the root. Install the ZIP from `extensions/jetbrains/build/distributions/` using **Install Plugin from Disk** in a compatible IDE. See [build.gradle](extensions/jetbrains/build.gradle) for the targeted IDE builds.
 
-cd extensions/jetbrains
-./gradlew buildPlugin
-
-Install the generated ZIP file from `build/distributions/` in your JetBrains IDE (IntelliJ IDEA, PyCharm, WebStorm, etc.).
-
-##  Development
-
-### Running in Development Mode
-
-Start the backend server in development mode:
-
-npm run dev
-
-### Testing Extensions
-
-**VS Code Extension**:
-npm run dev:vscode
-
-**JetBrains Plugin**:
-cd extensions/jetbrains
-./gradlew runIde
-
-### Project Architecture
-
-├── backend/              # Express.js API server
-├── frontend/             # Web-based user interface
-├── core-engine/          # Language-specific execution runners
-│   └── runners/          # Individual language handlers
-├── extensions/
-│   ├── vscode/           # VS Code extension source
-│   └── jetbrains/        # JetBrains plugin source
-├── test-workspace/       # Sample code files for testing
-└── docs/                 # Documentation and guides
-
-##  How It Works
-
-The application follows a client-server architecture:
-
-1. **Frontend clients** (web UI, VS Code, JetBrains) send code execution requests
-2. **Backend API** receives requests and routes them to appropriate language runners
-3. **Execution runners** create isolated processes for safe code execution
-4. **Results** including timing data and output are returned to the client
-5. **Error analysis** provides contextual suggestions for common issues
-
-### Security Features
-
-- Process isolation with configurable timeouts
-- Temporary file cleanup after execution
-- No persistent code storage
-- Sandboxed execution environment
-
-##  Performance Metrics
-
-The tool provides accurate timing measurements by:
-- Using high-resolution timers (`process.hrtime.bigint()`)
-- Measuring actual execution time (excluding compilation for compiled languages)
-- Accounting for JVM startup overhead in Java measurements
-- Providing sub-millisecond precision with 2 decimal places
-
-##  Contributing
-
-We welcome contributions! Please feel free to submit pull requests, report bugs, or suggest new features.
-
-### Development Setup
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature-name`
-3. Make your changes and test thoroughly
-4. Submit a pull request with a clear description
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-If you encounter any issues or have questions:
-- Check the troubleshooting section in our documentation
-- Open an issue on GitHub
-- Review existing discussions and solutions
-
-##  Version History
-
-- **v1.0.0**: Initial release with multi-language support
-- **v1.1.0**: Added VS Code extension
-- **v1.2.0**: JetBrains plugin support
-- **v1.3.0**: Enhanced timing precision and error suggestions
+[MIT license](LICENSE)

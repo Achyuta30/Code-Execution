@@ -30,3 +30,8 @@ tasks {
         token = project.findProperty('intellijPublishToken')
     }
 }
+processResources {
+    from('plugin.xml') {
+        into 'META-INF'
+    }
+}

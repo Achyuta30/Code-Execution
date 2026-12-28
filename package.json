@@ -7,9 +7,10 @@
     "install-all": "npm install && cd backend && npm install",
     "start": "cd backend && npm start",
     "dev": "cd backend && npm run dev",
-    "test": "echo \"No tests specified yet\"",
+    "test": "node backend/node_modules/jest/bin/jest.js --config jest.config.cjs --runInBand",
     "build-vscode": "cd extensions/vscode && npm run package",
-    "build-jetbrains": "cd extensions/jetbrains && ./gradlew buildPlugin"
+    "build-jetbrains": "gradle -p extensions/jetbrains buildPlugin",
+    "dev:vscode": "code --extensionDevelopmentPath=./extensions/vscode ./test-workspace"
   },
   "keywords": [
     "code-execution",
